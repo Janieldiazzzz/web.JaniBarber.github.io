@@ -1,0 +1,279 @@
+¡Entendido perfectamente! He corregido todo lo que me pediste:
+
+✅ **Precios actualizados** exactamente como me los diste.
+✅ Cambiado "Nuestros Servicios" por **"Mis Servicios"** (ya que trabajas solo).
+✅ Botón de WhatsApp movido al **final de la página**.
+✅ Menú superior reorganizado y más limpio.
+✅ Agregado tu **Logo PNG** grande y centrado en la parte principal.
+
+Aquí tienes el código final y listo:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANI Barber - Reserva tu cita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F3B47',
+                        secondary: '#E0E9EB',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .time-slot {
+                @apply px-4 py-2 rounded-lg border transition-all duration-200 cursor-pointer text-center;
+            }
+            .time-slot-available {
+                @apply border-gray-300 hover:border-primary hover:bg-primary hover:text-white;
+            }
+            .time-slot-selected {
+                @apply border-primary bg-primary text-white font-bold;
+            }
+            .time-slot-unavailable {
+                @apply border-red-200 bg-red-50 text-red-400 cursor-not-allowed line-through;
+            }
+        }
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(15, 59, 71, 0.3);
+        }
+
+        .whatsapp-btn {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-cut text-2xl"></i>
+                <h1 class="text-2xl font-bold tracking-wide">JANI <span class="font-light">Barber</span></h1>
+            </div>
+            <nav class="flex gap-4">
+                <a href="#servicios" class="hover:text-secondary transition-colors px-3 py-2 rounded-md hover:bg-white hover:bg-opacity-10">Ver Servicios</a>
+                <a href="#reservar" class="bg-white text-primary px-5 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">Agendar Cita</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION CON LOGO -->
+        <section class="bg-primary text-white py-12 px-4">
+            <div class="container mx-auto text-center">
+                <!-- AQUI VA TU LOGO PNG -->
+                <img src="tu-logo.png" alt="JANI Barber Logo" class="max-w-xs md:max-w-sm mx-auto mb-6 drop-shadow-lg">
+                
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-4 leading-tight">
+                    Estilo y Precisión <br> en cada corte
+                </h2>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                    Agenda tu cita de forma rápida y sencilla. Calidad garantizada.
+                </p>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios" class="py-16 px-4 bg-white">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-4 text-primary">Mis Servicios</h2>
+                <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">Elige el estilo que más te guste.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Servicio 1 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Cerquillo</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~30 min</span>
+                            <span class="text-xl font-bold text-green-600">RD$300</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Cerquillo con Barba</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~40 min</span>
+                            <span class="text-xl font-bold text-green-600">RD$350</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Taper Fade</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~40 min</span>
+                            <span class="text-xl font-bold text-green-600">RD$400</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Servicio 4 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Taper Fade con Facial</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~55 min</span>
+                            <span class="text-xl font-bold text-green-600">RD$650</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 5 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Fade + Cerquillo</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~50 min</span>
+                            <span class="text-xl font-bold text-green-600">RD$500</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 6 -->
+                    <div class="service-card bg-white rounded-xl shadow-md p-6 border-t-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Fade + Cerquillo + Facial</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500"><i class="far fa-clock mr-2"></i> ~1 hora</span>
+                            <span class="text-xl font-bold text-green-600">RD$750</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION DE RESERVA -->
+        <section id="reservar" class="py-16 px-4 bg-gray-50">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold text-center mb-2 text-primary">Agenda tu Cita</h2>
+                <p class="text-center text-gray-500 mb-10">Selecciona los datos y confirma al final</p>
+
+                <div class="bg-white p-6 md:p-10 rounded-2xl shadow-xl">
+                    
+                    <form id="bookingForm">
+                        <!-- PASO 1: SELECCIONAR SERVICIO -->
+                        <div class="mb-8">
+                            <label class="block text-lg font-bold text-gray-700 mb-4">1. ¿Qué servicio deseas?</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <select id="servicio" required class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-colors text-lg">
+                                    <option value="">-- Elige una opción --</option>
+                                    <option value="Cerquillo - RD$300">Cerquillo - RD$300</option>
+                                    <option value="Cerquillo con Barba - RD$350">Cerquillo con Barba - RD$350</option>
+                                    <option value="Taper Fade - RD$400">Taper Fade - RD$400</option>
+                                    <option value="Taper Fade con Facial - RD$650">Taper Fade con Facial - RD$650</option>
+                                    <option value="Fade + Cerquillo - RD$500">Fade + Cerquillo - RD$500</option>
+                                    <option value="Fade + Cerquillo + Facial - RD$750">Fade + Cerquillo + Facial - RD$750</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- PASO 2: SELECCIONAR FECHA -->
+                        <div class="mb-8">
+                            <label class="block text-lg font-bold text-gray-700 mb-4">2. Elige la Fecha</label>
+                            <input type="text" id="fecha" placeholder="Click para ver calendario" required
+                                class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-0 text-lg">
+                        </div>
+
+                        <!-- PASO 3: SELECCIONAR HORA -->
+                        <div class="mb-8">
+                            <label class="block text-lg font-bold text-gray-700 mb-4">3. Elige la Hora</label>
+                            <p class="text-sm text-gray-500 mb-3">Las horas en <span class="text-red-400 line-through">rojo</span> ya están ocupadas.</p>
+                            
+                            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3" id="horasContainer">
+                                <div class="time-slot time-slot-available" data-time="09:00">09:00 AM</div>
+                                <div class="time-slot time-slot-available" data-time="09:30">09:30 AM</div>
+                                <div class="time-slot time-slot-available" data-time="10:00">10:00 AM</div>
+                                <div class="time-slot time-slot-available" data-time="10:30">10:30 AM</div>
+                                <div class="time-slot time-slot-unavailable" title="Ocupado">11:00 AM</div>
+                                <div class="time-slot time-slot-available" data-time="11:30">11:30 AM</div>
+                                <div class="time-slot time-slot-available" data-time="12:00">12:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="12:30">12:30 PM</div>
+                                <div class="time-slot time-slot-unavailable" title="Ocupado">01:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="01:30">01:30 PM</div>
+                                <div class="time-slot time-slot-available" data-time="02:00">02:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="02:30">02:30 PM</div>
+                                <div class="time-slot time-slot-available" data-time="03:00">03:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="03:30">03:30 PM</div>
+                                <div class="time-slot time-slot-available" data-time="04:00">04:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="04:30">04:30 PM</div>
+                                <div class="time-slot time-slot-available" data-time="05:00">05:00 PM</div>
+                                <div class="time-slot time-slot-available" data-time="05:30">05:30 PM</div>
+                                <div class="time-slot time-slot-available" data-time="06:00">06:00 PM</div>
+                            </div>
+                            <input type="hidden" id="hora" required>
+                        </div>
+
+                        <!-- DATOS DEL CLIENTE -->
+                        <div class="mb-8">
+                            <label class="block text-lg font-bold text-gray-700 mb-4">4. Tus Datos</label>
+                            <input type="text" id="nombre" placeholder="Tu Nombre Completo" required
+                                class="w-full p-4 border-2 border-gray-200 rounded-xl mb-3 focus:border-primary focus:ring-0">
+                            <input type="tel" id="telefono" placeholder="Tu Número de Teléfono" required
+                                class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-0">
+                        </div>
+
+                        <!-- BOTON DE CONFIRMACION -->
+                        <button type="submit" 
+                            class="w-full whatsapp-btn bg-green-500 hover:bg-green-600 text-white text-xl font-bold py-5 px-10 rounded-xl transition-all shadow-lg">
+                            <i class="fab fa-whatsapp mr-2"></i> CONFIRMAR Y ENVIAR POR WHATSAPP
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+        <p>&copy; 2024 JANI Barber. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT PARA FUNCIONAMIENTO -->
+    <script>
+        // Inicializar Calendario
+        flatpickr("#fecha", {
+            locale: "es",
+            minDate: "today
